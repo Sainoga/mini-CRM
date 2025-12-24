@@ -28,3 +28,18 @@ class SourceResponse(SourceBase):
     class Config:
         orm_mode = True
 
+class LeadBase(BaseModel):
+    external_id: str
+    name: Optional[str] = None
+
+class LeadResponse(LeadBase):
+    id: int
+
+    class Config:
+        orm_mode = True
+
+class ContactBase(BaseModel):
+    external_id: str
+    source_id: int
+    message: Optional[str] = None
+
