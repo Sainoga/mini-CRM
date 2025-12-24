@@ -43,3 +43,11 @@ class ContactBase(BaseModel):
     source_id: int
     message: Optional[str] = None
 
+class ContactResponse(BaseModel):
+    id: int
+    lead: LeadResponse
+    source: SourceResponse
+    operators: Optional[OperatorResponse] = None
+
+    class Config:
+        orm_mode = True
