@@ -21,3 +21,20 @@ class Operator(Base):
 
     sources = relationship('Source', secondary=operator_source, back_populates='operators')
 
+class Source(Base):
+    __tablename__ = 'sources'
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, unique=True, nullable=False)
+
+    operators = relationship('Operator', secondary=operator_source, back_populates='sources')
+    contacts = relationship('Contact', back_populates='source')
+
+class Lead(Base):
+    __tablename__ = 'leads'
+
+    id = Column(Integer, primary_key=True, index=True)
+    external_id = Column(String, unique=True, nullable=False)
+    name = Column(String)
+
+    contacts = relationship('Contact', back_populates='lead')
