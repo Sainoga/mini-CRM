@@ -38,3 +38,16 @@ class Lead(Base):
     name = Column(String)
 
     contacts = relationship('Contact', back_populates='lead')
+
+class Contact(Base):
+    __tablename__ = 'contacts'
+
+    id = Column(Integer, primary_key=True, index=True)
+    lead_id = Column(Integer, ForeignKey('leads.id'))
+    source_id = Column(Integer, ForeignKey('sources.id'))
+    operator_id = Column(Integer, ForeignKey('operators.id'), nullable=True)
+    message = Column(String)
+
+    lead = relationship('Lead', back_populates='contacts')
+    source = relationship('Source', back_populates='contacts')
+    operator = relationship('Operator', back_populates='contacts')
