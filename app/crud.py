@@ -1,3 +1,6 @@
+import operator
+
+from _pytest._code import source
 from sqlalchemy.orm import Session
 from app import models, schemas
 import random
@@ -35,3 +38,18 @@ def assign_operator(db: Session, source_id: int):
         chosen.current_load += 1
         db.commit()
         return chosen
+
+def create_contact(db: Session, contact: schemas.ContactBase):
+    lead = get_or_create_lead(db, contact.external_id)
+    operator = assign_operator(db, contact.source_id)
+
+    new_contact = models.Contact(
+        lead_id=lead.id,
+        source_id=contact.source_id,
+        operator_id=operator.id if operator else None,
+        message=contact.message
+    )
+    db.add(new_contact)
+    db.commit()
+    db.refresh(new_contact)
+    return new_contact
